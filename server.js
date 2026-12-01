@@ -4,6 +4,7 @@ const path = require('path');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { db, SLA_HORAS, calcularPrazo } = require('./db');
+const { garantirDados } = require('./bootstrap');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -220,6 +221,7 @@ app.get('/api/dashboard', autenticar, exigirPerfil('tecnico', 'admin'), (req, re
 
 app.use((req, res) => res.status(404).json({ erro: 'Rota nao encontrada' }));
 
+garantirDados();
 app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
