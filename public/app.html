@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChamadoJá — Painel</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="brand-mark small">CJ</div>
+    <div>
+      <strong>ChamadoJá</strong>
+      <span class="topbar-sub">Gestão de chamados de TI</span>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="topbar-user">
+    <div class="user-info">
+      <strong id="user-nome">—</strong>
+      <span id="user-perfil" class="badge">—</span>
+    </div>
+    <button class="btn btn-ghost" id="btn-sair">Sair</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="view" id="view-painel" hidden>
+    <div class="secao-head">
+      <h2>Painel de indicadores</h2>
+      <p>Visão consolidada dos chamados e do cumprimento dos prazos de SLA</p>
+    </div>
+    <div class="kpi-grid" id="kpi-grid"></div>
+    <div class="painel-grid">
+      <div class="painel-card">
+        <h3>Chamados por status</h3>
+        <div id="dash-status"></div>
+      </div>
+      <div class="painel-card">
+        <h3>Chamados por prioridade</h3>
+        <div id="dash-prio"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-lista" hidden>
+    <div class="secao-head">
+      <h2>Chamados</h2>
+      <p>Clique em um chamado para ver os detalhes e o histórico de atendimento</p>
+    </div>
+    <div class="filtros">
+      <input type="search" id="filtro-busca" placeholder="Buscar por título ou descrição">
+      <select id="filtro-status">
+        <option value="">Todos os status</option>
+        <option value="aberto">Aberto</option>
+        <option value="em_atendimento">Em atendimento</option>
+        <option value="resolvido">Resolvido</option>
+        <option value="fechado">Fechado</option>
+      </select>
+      <select id="filtro-prioridade">
+        <option value="">Todas as prioridades</option>
+        <option value="critica">Crítica</option>
+        <option value="alta">Alta</option>
+        <option value="media">Média</option>
+        <option value="baixa">Baixa</option>
+      </select>
+    </div>
+    <p class="contagem" id="lista-contagem"></p>
+    <div class="lista" id="lista-chamados"></div>
+  </section>
+
+  <section class="view" id="view-novo" hidden>
+    <div class="secao-head">
+      <h2>Abrir novo chamado</h2>
+      <p>O prazo de atendimento é definido automaticamente pela prioridade escolhida</p>
+    </div>
+    <div class="card-form">
+      <form class="form" id="form-novo">
+        <label for="novo-titulo">Título</label>
+        <input id="novo-titulo" type="text" maxlength="120" placeholder="Ex.: Computador da recepção não liga" required>
+
+        <label for="novo-descricao">Descrição do problema</label>
+        <textarea id="novo-descricao" rows="5" placeholder="Descreva o que aconteceu, quando começou e o que já foi testado" required></textarea>
+
+        <label for="novo-categoria">Categoria</label>
+        <select id="novo-categoria" required></select>
+
+        <label for="novo-prioridade">Prioridade</label>
+        <select id="novo-prioridade" required>
+          <option value="baixa">Baixa</option>
+          <option value="media" selected>Média</option>
+          <option value="alta">Alta</option>
+          <option value="critica">Crítica</option>
+        </select>
+
+        <div class="sla-aviso" id="sla-aviso"></div>
+        <p class="msg-erro" id="msg-novo" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" id="btn-abrir">Abrir chamado</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal">
+    <header class="modal-head">
+      <div>
+        <span class="modal-eyebrow" id="modal-id">Chamado</span>
+        <h2 id="modal-titulo">—</h2>
+      </div>
+      <button class="btn-icon" id="modal-fechar" aria-label="Fechar">&times;</button>
+    </header>
+    <div class="modal-body" id="modal-corpo"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

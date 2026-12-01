@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChamadoJá — Acesso</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-body">
+  <main class="login-wrap">
+    <section class="login-card">
+      <div class="brand">
+        <div class="brand-mark">CJ</div>
+        <div>
+          <h1>ChamadoJá</h1>
+          <p class="brand-sub">Gestão de chamados de TI com priorização por SLA</p>
+        </div>
+      </div>
+
+      <form id="form-login" class="form">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" placeholder="seu.email@empresa.com" autocomplete="username" required>
+
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" placeholder="Sua senha" autocomplete="current-password" required>
+
+        <button type="submit" class="btn btn-primary btn-block" id="btn-entrar">Entrar</button>
+        <p id="msg-erro" class="msg-erro" hidden></p>
+      </form>
+
+      <div class="demo-box">
+        <p class="demo-title">Contas de demonstração — clique para entrar</p>
+        <div class="demo-grid">
+          <button type="button" class="demo-chip" data-email="admin@chamadoja.com" data-senha="admin123">
+            <strong>Administrador</strong><span>admin@chamadoja.com</span>
+          </button>
+          <button type="button" class="demo-chip" data-email="tecnico@chamadoja.com" data-senha="tecnico123">
+            <strong>Técnico</strong><span>tecnico@chamadoja.com</span>
+          </button>
+          <button type="button" class="demo-chip" data-email="usuario@chamadoja.com" data-senha="usuario123">
+            <strong>Solicitante</strong><span>usuario@chamadoja.com</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<script>
+  const form = document.getElementById('form-login');
+  const msgErro = document.getElementById('msg-erro');
+  const btn = document.getElementById('btn-entrar');
+
+  async function entrar(email, senha) {
+    msgErro.hidden = true;
+    btn.disabled = true;
+    btn.textContent = 'Entrando...';
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, senha })
+      });
+      const dados = await res.json();
+      if (!res.ok) throw new Error(dados.erro || 'Nao foi possivel entrar');
+      localStorage.setItem('cj_token', dados.token);
+      localStorage.setItem('cj_usuario', JSON.stringify(dados.usuario));
+      location.replace('/app.html');
+    } catch (err) {
+      msgErro.textContent = err.message;
+      msgErro.hidden = false;
+      btn.disabled = false;
+      btn.textContent = 'Entrar';
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    entrar(document.getElementById('email').value.trim(), document.getElementById('senha').value);
+  });
+
+  document.querySelectorAll('.demo-chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      document.getElementById('email').value = chip.dataset.email;
+      document.getElementById('senha').value = chip.dataset.senha;
+      entrar(chip.dataset.email, chip.dataset.senha);
+    });
+  });
+</script>
+</body>
+</html>
